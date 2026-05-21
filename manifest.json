@@ -1,0 +1,21 @@
+{
+  "manifest_version": 3,
+  "name": "Aria2 Downloader",
+  "version": "1.0.0",
+  "description": "拦截 Chrome 下载，生成可直接复制的 aria2c 命令（带 Cookie / Referer / UA）。",
+  "permissions": [
+    "downloads",
+    "cookies",
+    "storage"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Aria2 Downloader"
+  }
+}
