@@ -5,6 +5,9 @@ chrome.downloads.onCreated.addListener(async (item) => {
     if (!item || !item.url) return;
     if (SKIP_SCHEMES.some((s) => item.url.startsWith(s))) return;
 
+    const { enabled } = await chrome.storage.local.get({ enabled: true });
+    if (!enabled) return;
+
     const cmd = await buildAria2Command(item);
     const record = {
       id: item.id,

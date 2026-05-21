@@ -1,5 +1,6 @@
 (async function () {
-  const root = document.getElementById('root');
+  await setupToggle();
+
   const { latest, history = [] } = await chrome.storage.session.get({ latest: null, history: [] });
 
   if (!latest) {
@@ -11,6 +12,34 @@
   // 自动复制最新命令
   await copy(latest.cmd, '已复制到剪贴板');
 })();
+
+async function setupToggle() {
+  const input = document.getElementById('toggle-enabled');
+  const label = document.getElementById('toggle-label');
+  if (!input || !label) return;
+
+  const { enabled } = await chrome.storage.local.get({ enabled: true });
+  input.checked = enabled;
+  applyEnabledUi(enabled);
+
+  input.addEventListener('change', async () => {
+    const next = input.checked;
+    await chrome.storage.local.set({ enabled: next });
+    applyEnabledUi(next);
+  });
+}
+
+function applyEnabledUi(enabled) {
+  const label = document.getElementById('toggle-label');
+  if (label) label.textContent = enabled ? '拦截已开启' : '拦截已关闭';
+
+  const empty = document.querySelector('#root .empty');
+  if (empty) {
+    empty.textContent = enabled
+      ? '尚未拦截到下载。'
+      : '已关闭：下载将完全按 Chrome 默认行为处理。';
+  }
+}
 
 function render(latest, history) {
   const root = document.getElementById('root');
